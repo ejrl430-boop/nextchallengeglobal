@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Next Challenge Global / Next Pick</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+
+    <!-- Intro Overlay -->
+    <div id="intro-overlay" class="intro-overlay">
+        <div class="intro-content">
+            <h2 class="intro-text" id="intro-text">
+                <span class="line"><span class="line-inner">Challenge the Future,</span></span>
+                <span class="line"><span class="line-inner">Change the Direction of Life</span></span>
+            </h2>
+            <div class="intro-logos" id="intro-logos">
+                <img src="넥스트챌린지글로벌.png" alt="넥스트챌린지글로벌" class="intro-logo">
+                <img src="넥스트픽.png" alt="넥스트픽" class="intro-logo">
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <h1 class="logo">
+                <a href="#" class="logo-wrap">
+                    <img src="gnb로고.png" alt="Next Challenge Global" class="logo-img">
+                </a>
+            </h1>
+            
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+
+            <nav class="gnb" id="gnb">
+                <ul>
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#business">Business</a></li>
+                    <li><a href="#project">Project</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg" style="background-image: url('메인히어로.PNG');"></div>
+        <div class="hero-inner">
+            <div class="hero-left">
+                <div class="hero-branding">
+                    <span class="hb-txt hb-txt--main">Next Challenge Global</span>
+                    <span class="hb-sep">/</span>
+                    <span class="hb-txt hb-txt--sub">Next Pick</span>
+                </div>
+                <h1 class="hero-title">
+                    Challenge the<br>
+                    Future,<br>
+                    Change the<br>
+                    Direction of Life
+                </h1>
+                <p class="hero-desc">
+                    미래에 도전하는 교육을 통해<br>
+                    새로운 가능성과 삶의 방향을 만들어갑니다.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- GSAP Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

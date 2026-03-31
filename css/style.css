@@ -1,0 +1,327 @@
+/* Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-color: #0b1220;
+    --text-color: #F5F7FA;
+    --accent-color: #4DA3FF;
+    --text-gray: #a0a5b1;
+    --font-main: 'Pretendard', sans-serif;
+}
+
+/* FOUC Protection - Hide elements before GSAP initializes */
+.header, .hero-branding, .hero-title, .hero-desc, .hero-bg, #intro-logos {
+    visibility: hidden;
+    opacity: 0;
+}
+
+html, body {
+    font-family: var(--font-main);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* Header */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 20px 0;
+    background: transparent;
+    transition: all 0.4s ease;
+}
+
+.header.scrolled {
+    padding: 10px 0;
+    background: rgba(11, 18, 32, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+.logo img {
+    height: 50px;
+    width: auto;
+    filter: brightness(0) invert(1) !important;
+}
+
+.gnb ul {
+    display: flex;
+    gap: 40px;
+}
+
+.gnb a {
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+
+.gnb a:hover {
+    color: var(--accent-color);
+}
+
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+.menu-toggle .bar {
+    width: 24px;
+    height: 2px;
+    background: #fff;
+    transition: all 0.3s ease;
+}
+
+.header.nav-active .menu-toggle .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.header.nav-active .menu-toggle .bar:nth-child(2) { opacity: 0; }
+.header.nav-active .menu-toggle .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* Hero Section */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    position: relative;
+    padding: 0;
+    background: var(--bg-color);
+    overflow: hidden;
+}
+
+.hero-bg {
+    position: absolute;
+    top: -5%;
+    left: 0;
+    width: 100%;
+    height: 110%; /* Parallax bleeding margin */
+    background-size: cover;
+    background-position: center right; /* Align right to ensure jumping people are visible */
+    background-repeat: no-repeat;
+    z-index: 1;
+}
+
+.hero-inner {
+    display: flex;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+    position: relative;
+    height: 100vh;
+    z-index: 10;
+}
+
+.hero-left {
+    width: 50%;
+    z-index: 10;
+    padding-top: 130px; /* Precise top distance, matching the header (approx. 100px) + visual buffer */
+}
+
+.hero-branding {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px; 
+    white-space: nowrap; /* Prevent awkward word wraps */
+}
+
+.hb-txt {
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.hero-title {
+    font-size: 80px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -2px;
+    margin-bottom: 30px;
+}
+
+.hero-desc {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.8);
+}
+
+
+
+/* Intro Overlay */
+.intro-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-color);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.intro-content {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+}
+
+.intro-text {
+    font-size: 60px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--text-color);
+    letter-spacing: -2px;
+    overflow: hidden;
+}
+
+.intro-text .line {
+    display: block;
+    overflow: hidden;
+}
+
+.intro-text .line-inner {
+    display: block;
+}
+
+.intro-logos {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.intro-logo {
+    height: 120px;
+    width: auto;
+    filter: brightness(0) invert(1);
+}
+
+/* Mobile Responsive */
+@media screen and (max-width: 768px) {
+    .header-inner {
+        padding: 0 20px;
+    }
+
+    .logo img {
+        height: 36px;
+        max-width: 180px;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .gnb {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: rgba(11, 18, 32, 0.98); /* Less solid, more premium dark */
+        backdrop-filter: blur(15px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+    }
+
+    .header.nav-active .gnb {
+        display: flex;
+    }
+
+    .gnb ul {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero {
+        padding-top: 100px;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .hero-inner {
+        flex-direction: column;
+        height: auto;
+        padding: 0 20px;
+        min-height: calc(100vh - 100px);
+        justify-content: center;
+    }
+
+    .hero-left {
+        width: 100%;
+        text-align: left;
+        padding-top: 0;
+        z-index: 10;
+    }
+
+    .hero-branding {
+        position: relative; /* Reset absolute positioning */
+        top: auto;
+        left: auto;
+        flex-direction: column; /* VERTICAL BRANDING TO AVOID CUTOFF */
+        align-items: flex-start;
+        gap: 5px;
+        margin-bottom: 25px;
+    }
+
+    .hb-txt {
+        font-size: 14px;
+        white-space: normal;
+    }
+
+    .hb-sep {
+        display: none;
+    }
+
+    .hero-title {
+        font-size: 42px;
+        line-height: 1.15;
+        letter-spacing: -1px;
+    }
+
+    .intro-text {
+        font-size: 32px;
+        letter-spacing: -1px;
+    }
+
+    .intro-logo {
+        height: 28px;
+    }
+
+
+}
